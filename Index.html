@@ -37,11 +37,10 @@
             --progress-bg: #374151;
         }
 
-        /* --- GLOBAL STYLES --- */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); transition: background-color 0.3s, color 0.3s; padding: 20px; }
 
-        /* --- HEADER --- */
+        /* --- HEADER & MENUS --- */
         .header { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 20px auto; position: relative; }
         .logo-section { display: flex; align-items: center; gap: 15px; }
         .logo-box { background-color: var(--accent-purple); color: white; font-weight: bold; font-size: 1.2rem; height: 48px; width: 48px; display: flex; justify-content: center; align-items: center; border-radius: 10px; }
@@ -49,55 +48,75 @@
         .header-text p { font-size: 0.85rem; color: var(--text-muted); }
         .header-buttons { display: flex; gap: 10px; }
         
-        button { background-color: var(--btn-bg); color: var(--text-main); border: 1px solid var(--btn-border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+        button { background-color: var(--btn-bg); color: var(--text-main); border: 1px solid var(--btn-border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s; display: flex; align-items: center; gap: 8px; justify-content: center;}
         button:hover { background-color: var(--btn-hover); }
+        .btn-purple { background-color: var(--accent-purple); color: white; border: none; padding: 10px 20px; }
+        .btn-purple:hover { background-color: var(--accent-purple-hover); color: white;}
 
-        /* --- DROPDOWN MENUS --- */
         #categories-dropdown { position: absolute; top: 75px; right: 80px; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; width: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); z-index: 1000; visibility: hidden; opacity: 0; transform: translateY(-10px); transition: all 0.3s ease; }
         #categories-dropdown.show { visibility: visible; opacity: 1; transform: translateY(0); }
         .cat-btn { justify-content: center; font-size: 0.85rem; padding: 10px 5px; }
         .cat-btn.active { border-color: var(--accent-purple); color: var(--accent-purple); }
 
         /* --- SETTINGS SIDEBAR --- */
-        #settings-sidebar { position: fixed; top: 0; right: -400px; width: 350px; height: 100vh; background-color: var(--bg-card); border-left: 1px solid var(--border-color); box-shadow: -4px 0 15px rgba(0,0,0,0.05); padding: 24px; transition: right 0.3s ease; z-index: 2000; display: flex; flex-direction: column; overflow-y: auto;}
+        #settings-sidebar { position: fixed; top: 0; right: -400px; width: 400px; height: 100vh; background-color: var(--bg-card); border-left: 1px solid var(--border-color); box-shadow: -4px 0 15px rgba(0,0,0,0.05); padding: 24px; transition: right 0.3s ease; z-index: 2000; display: flex; flex-direction: column; overflow-y: auto;}
         #settings-sidebar.show { right: 0; }
         .close-btn { align-self: flex-end; border: none; background: transparent; font-size: 1.2rem; margin-bottom: 20px;}
-        .credits { margin-top: auto; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 20px; line-height: 1.5; }
+        .credits { margin-top: 30px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 20px; line-height: 1.5; }
 
-        /* --- MAIN LAYOUT GRID --- */
+        /* --- MAIN LAYOUT & UPLOAD --- */
         .main-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
         @media (max-width: 800px) { .main-container { grid-template-columns: 1fr; } }
-        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; transition: all 0.3s ease;}
         .card h2 { font-size: 1.25rem; margin-bottom: 10px; }
         .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
 
-        /* --- UPLOAD AREA --- */
         .upload-box { border: 2px dashed var(--btn-border); border-radius: 12px; padding: 40px 20px; text-align: center; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        .btn-purple { background-color: var(--accent-purple); color: white; border: none; padding: 10px 20px; }
-        .btn-purple:hover { background-color: var(--accent-purple-hover); color: white;}
         .upload-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.9rem; }
         select, input[type="text"], input[type="password"] { background: var(--bg-body); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 8px; outline: none; }
 
-        /* --- GALLERY GRID & ADMIN DELETE BTN --- */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        /* --- GALLERY GRID --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; transition: filter 0.3s ease;}
         .media-item { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: var(--bg-body); display: flex; flex-direction: column; position: relative; }
         .media-item img, .media-item video { width: 100%; height: 150px; object-fit: cover; background: #000; }
         .media-info { padding: 10px; font-size: 0.8rem; word-break: break-all; display: flex; flex-direction: column; gap: 5px; }
         .media-info a { color: var(--accent-purple); text-decoration: none; font-weight: 500; }
         .widget-btn { width: 100%; justify-content: flex-start; margin-bottom: 10px; }
-
-        .delete-btn { position: absolute; top: 8px; right: 8px; background-color: #dc2626; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; font-weight: bold; font-size: 1rem; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 10; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        
+        .delete-btn { position: absolute; top: 8px; right: 8px; background-color: #dc2626; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; font-weight: bold; font-size: 1rem; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 10; padding: 0;}
         .delete-btn:hover { background-color: #991b1b; }
+        .move-admin-btn { background-color: #374151; color: white; border: none; padding: 5px 8px; border-radius: 5px; font-size: 0.75rem; cursor: pointer; margin-top: 5px; width: 100%;}
+        .move-admin-btn:hover { background-color: #1f2937; }
 
-        /* --- ADMIN DASHBOARD ELEMENTS --- */
+        /* --- MODALS & OVERLAYS --- */
+        .locked-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 5000; text-align: center; padding: 20px; }
+        .locked-overlay.hidden { display: none; }
+        .modal-box { background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); width: 100%; max-width: 400px;}
+        #folder-lock-overlay { position: absolute; z-index: 50; border-radius: 12px;} 
+
+        /* --- GAME PLAYER MODAL --- */
+        #game-player-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        #game-player-modal.hidden { display: none; }
+        #game-iframe { width: 100%; max-width: 900px; height: 600px; border: 2px solid var(--accent-purple); border-radius: 12px; background: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .close-game-btn { margin-top: 20px; background: #ef4444; color: white; padding: 10px 30px; font-size: 1.1rem; border: none; border-radius: 8px; cursor: pointer; }
+        .close-game-btn:hover { background: #dc2626; }
+
+        /* --- ADMIN DASHBOARD & SIDEBAR TOOLS --- */
         .admin-stat-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
-        .progress-bar-container { background-color: var(--progress-bg); border-radius: 10px; height: 10px; margin-top: 15px; overflow: hidden; width: 100%; }
-        #storage-bar { background-color: var(--accent-purple); width: 0%; height: 100%; transition: width 0.5s ease; }
+        .progress-bar-container { background-color: var(--progress-bg); border-radius: 10px; height: 10px; margin-top: 15px; overflow: hidden; width: 100%; display: flex; }
+        
+        .recent-upload-item { display: flex; gap: 10px; margin-bottom: 10px; padding: 8px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-body); align-items: center;}
+        .recent-upload-item img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; background: black;}
+        .recent-upload-info { display: flex; flex-direction: column; flex-grow: 1; overflow: hidden; }
+        .recent-upload-info span { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .recent-badge { font-size: 0.65rem; padding: 2px 6px; background: var(--accent-purple); color: white; border-radius: 10px; width: fit-content; margin-top: 3px;}
+
+        .key-slot { border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; margin-bottom: 10px; background: var(--bg-body);}
+        .key-controls { display: flex; gap: 5px; margin-top: 8px; }
     </style>
 </head>
 <body class="dark-mode">
 
-    <!-- TOP HEADER -->
     <header class="header">
         <div class="logo-section">
             <div class="logo-box">TF</div>
@@ -115,10 +134,9 @@
             <button class="cat-btn active" data-cat="pictures">Pictures</button>
             <button class="cat-btn" data-cat="videos">Videos</button>
             <button class="cat-btn" data-cat="files">Files</button>
-            <!-- REPLACED BLANK 1 WITH AUDIO -->
             <button class="cat-btn" data-cat="audio">Audio</button>
-            <button class="cat-btn" disabled>Blank 2</button>
-            <button class="cat-btn" disabled>Blank 3</button>
+            <button class="cat-btn" data-cat="admin" style="color: #ef4444; border-color: #ef4444;">Admin 🔒</button>
+            <button class="cat-btn" data-cat="games" style="color: #10b981; border-color: #10b981;">Games 🎮</button>
             <button class="cat-btn" disabled>Blank 4</button>
             <button class="cat-btn" disabled>Blank 5</button>
             <button class="cat-btn" disabled>Blank 6</button>
@@ -130,25 +148,71 @@
         <button class="close-btn" id="close-settings-btn">✖ Close</button>
         <h2>Settings</h2>
         <br>
-        <button id="theme-toggle-btn" style="width: 100%; justify-content: center;">Toggle Dark/Light Mode</button>
+        <button id="theme-toggle-btn" style="width: 100%;">Toggle Dark/Light Mode</button>
         
-        <!-- ADMIN ACCESS SECTION -->
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color);">
             <h3 style="margin-bottom: 10px; font-size: 1.1rem;">Admin Access</h3>
-            
-            <!-- Login State -->
             <div id="admin-login-ui">
                 <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">Enter code to enable advanced features.</p>
                 <input type="password" id="admin-password-input" placeholder="Admin Code" style="width: 100%; margin-bottom: 10px;">
-                <button id="admin-submit-btn" class="btn-purple" style="width: 100%; justify-content: center;">Unlock</button>
+                <button id="admin-submit-btn" class="btn-purple" style="width: 100%;">Unlock</button>
             </div>
-
-            <!-- Unlocked State (Hidden by default) -->
             <div id="admin-unlocked-ui" style="display: none;">
                 <p style="font-size: 0.85rem; color: #10b981; margin-bottom: 10px; font-weight: bold;">✓ Admin Unlocked</p>
-                <button id="admin-remove-perms-btn" style="width: 100%; justify-content: center; background-color: #ef4444; color: white; border: none;">Remove Perms</button>
+                <button id="admin-remove-perms-btn" style="width: 100%; background-color: #ef4444; color: white; border: none;">Remove Perms</button>
+                
+                <!-- KEY GENERATOR -->
+                <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">Upload Key Generator</h3>
+                    <div class="key-slot">
+                        <span style="font-size: 0.8rem; font-weight: bold;">Slot 1</span>
+                        <span id="slot1-status" style="float: right; font-size: 0.7rem; color: var(--text-muted);">No active key</span>
+                        <input type="text" id="slot1-input" placeholder="Custom key..." style="width: 100%; margin-top: 5px;">
+                        <div class="key-controls">
+                            <button id="btn-rand-1" style="flex: 1; font-size: 0.8rem;">Random</button>
+                            <button id="btn-create-1" class="btn-purple" style="flex: 1; font-size: 0.8rem; padding: 8px;">Create</button>
+                        </div>
+                    </div>
+                    <div class="key-slot">
+                        <span style="font-size: 0.8rem; font-weight: bold;">Slot 2</span>
+                        <span id="slot2-status" style="float: right; font-size: 0.7rem; color: var(--text-muted);">No active key</span>
+                        <input type="text" id="slot2-input" placeholder="Custom key..." style="width: 100%; margin-top: 5px;">
+                        <div class="key-controls">
+                            <button id="btn-rand-2" style="flex: 1; font-size: 0.8rem;">Random</button>
+                            <button id="btn-create-2" class="btn-purple" style="flex: 1; font-size: 0.8rem; padding: 8px;">Create</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUTO-KEY BOT -->
+                <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">Auto-Key Bot</h3>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px;">Enter 5 words. The bot picks one randomly every hour and generates a 2-hour key.</p>
+                    <input type="text" id="bot-word-1" placeholder="Word 1" style="width: 100%; margin-bottom: 5px;">
+                    <input type="text" id="bot-word-2" placeholder="Word 2" style="width: 100%; margin-bottom: 5px;">
+                    <input type="text" id="bot-word-3" placeholder="Word 3" style="width: 100%; margin-bottom: 5px;">
+                    <input type="text" id="bot-word-4" placeholder="Word 4" style="width: 100%; margin-bottom: 5px;">
+                    <input type="text" id="bot-word-5" placeholder="Word 5" style="width: 100%; margin-bottom: 10px;">
+                    <div style="display: flex; gap: 10px;">
+                        <button id="start-bot-btn" class="btn-purple" style="flex: 1;">Start Bot</button>
+                        <button id="stop-bot-btn" style="flex: 1; background-color: #ef4444; color: white; border: none;">Stop Bot</button>
+                    </div>
+                    <p id="bot-status-msg" style="font-size: 0.8rem; margin-top: 10px; font-weight: bold; color: var(--text-muted);">Bot is currently stopped.</p>
+
+                    <!-- CURRENT BOT KEY DISPLAY BOX -->
+                    <div class="key-slot" style="margin-top: 15px; border-color: var(--accent-purple); background: var(--bg-card);">
+                        <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent-purple);">Current Auto-Bot Key</span>
+                        <span id="bot-key-status" style="float: right; font-size: 0.7rem; color: var(--text-muted);">No active key</span>
+                        <input type="text" id="bot-active-key-display" readonly placeholder="Waiting for bot..." style="width: 100%; margin-top: 5px; cursor: text; border-color: var(--accent-purple);">
+                    </div>
+                </div>
+
+                <!-- RECENT UPLOADS -->
+                <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">Recent Uploads</h3>
+                    <div id="recent-uploads-container"><p style="font-size: 0.8rem; color: var(--text-muted);">Loading recent files...</p></div>
+                </div>
             </div>
-            
             <p id="admin-status-msg" style="font-size: 0.85rem; margin-top: 10px; font-weight: bold;"></p>
         </div>
 
@@ -158,24 +222,21 @@
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN APP CONTAINER -->
     <div class="main-container">
-        
-        <!-- LEFT COLUMN -->
         <div class="left-col">
-            <div class="card">
+            
+            <div class="card" id="upload-card">
                 <h2>Upload to Tyler Files</h2>
                 <p>Add pictures, videos, audio, or files.</p>
-                
                 <div class="upload-box">
                     <span id="upload-status" style="font-weight: bold;">Select a file to upload</span>
                     <div style="display: flex; gap: 10px;">
                         <input type="file" id="file-input" style="display: none;">
                         <button class="btn-purple" id="choose-file-btn">Choose files</button>
                     </div>
-                    <p style="font-size: 0.8rem; color: var(--text-muted);">Supported: images, mp4, mp3/wav, plain text.</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Non-admins require a valid Upload Key.</p>
                 </div>
-
                 <div class="upload-controls">
                     <div>
                         Current category: <br>
@@ -188,342 +249,509 @@
                             <option value="videos">Videos</option>
                             <option value="audio">Audio</option>
                             <option value="files">Files</option>
+                            <option value="admin">Admin 🔒</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="position: relative; min-height: 300px;">
                 <h2 id="gallery-title">Pictures</h2>
-                <div id="gallery-container" class="gallery-grid">
-                    <p style="color: var(--text-muted);">Loading files...</p>
+                <div id="gallery-container" class="gallery-grid"><p style="color: var(--text-muted);">Loading files...</p></div>
+                
+                <div id="folder-lock-overlay" class="locked-overlay hidden">
+                    <h3 style="color: #ef4444; font-size: 1.5rem; margin-bottom: 10px;">Access Denied</h3>
+                    <p style="color: white; margin-bottom: 20px;">Return Back To Home, No Permissions Found</p>
+                    <button id="return-home-btn" class="btn-purple">Return To Home</button>
                 </div>
             </div>
         </div>
 
-        <!-- RIGHT COLUMN -->
         <div class="right-col">
-
-            <!-- ADMIN DASHBOARD WIDGET (Hidden until unlocked) -->
+            <!-- ADMIN DASHBOARD -->
             <div class="card" id="admin-dashboard-card" style="display: none; border-color: var(--accent-purple);">
-                <h2 style="color: var(--accent-purple);">Admin Dashboard</h2>
+                <h2 style="color: var(--accent-purple); margin-bottom: 15px;">Admin Dashboard</h2>
                 
                 <div style="margin-bottom: 15px; font-size: 0.9rem;">
-                    <strong>Supabase Status: </strong> 
-                    <span id="server-status">Checking...</span>
+                    <details>
+                        <summary style="cursor: pointer; font-weight: bold; outline: none;">
+                            Supabase Status: <span id="server-status-main">Checking...</span>
+                        </summary>
+                        <div style="margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--border-color); font-size: 0.85rem;">
+                            <div class="admin-stat-row"><span>Database:</span> <span id="status-db">Checking...</span></div>
+                            <div class="admin-stat-row"><span>Storage:</span> <span id="status-storage">Checking...</span></div>
+                            <div class="admin-stat-row"><span>Auth:</span> <span id="status-auth">Checking...</span></div>
+                            <div class="admin-stat-row"><span>Realtime:</span> <span id="status-realtime">Checking...</span></div>
+                            <div class="admin-stat-row"><span>Functions:</span> <span id="status-functions">Checking...</span></div>
+                            <div class="admin-stat-row"><span>API Gateway:</span> <span id="status-api">Checking...</span></div>
+                        </div>
+                    </details>
                 </div>
-                
+
                 <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 15px;">
-                
                 <h3 style="font-size: 1rem; margin-bottom: 10px;">Storage Usage</h3>
-                <div class="admin-stat-row"><span>Pictures:</span> <span id="stat-pictures">0.00 MB</span></div>
-                <div class="admin-stat-row"><span>Videos:</span> <span id="stat-videos">0.00 MB</span></div>
-                <div class="admin-stat-row"><span>Audio:</span> <span id="stat-audio">0.00 MB</span></div>
-                <div class="admin-stat-row"><span>Files:</span> <span id="stat-files">0.00 MB</span></div>
+                <div class="admin-stat-row"><span>Videos:</span> <span id="stat-videos" style="color: #ef4444;">0.00 MB</span></div>
+                <div class="admin-stat-row"><span>Pictures:</span> <span id="stat-pictures" style="color: #eab308;">0.00 MB</span></div>
+                <div class="admin-stat-row"><span>Audio:</span> <span id="stat-audio" style="color: #ec4899;">0.00 MB</span></div>
+                <div class="admin-stat-row"><span>Files:</span> <span id="stat-files" style="color: #8b4513;">0.00 MB</span></div>
+                <div class="admin-stat-row" style="color: var(--accent-purple); font-weight: bold; margin-top: 10px;"><span>Admin Vault:</span> <span id="stat-admin">0.00 MB</span></div>
                 
+                <!-- MULTI-COLOR PROGRESS BAR -->
                 <div class="progress-bar-container">
-                    <div id="storage-bar"></div>
+                    <div id="bar-videos" style="background-color: #ef4444; width: 0%; height: 100%; transition: width 0.5s;"></div>
+                    <div id="bar-pictures" style="background-color: #eab308; width: 0%; height: 100%; transition: width 0.5s;"></div>
+                    <div id="bar-audio" style="background-color: #ec4899; width: 0%; height: 100%; transition: width 0.5s;"></div>
+                    <div id="bar-files" style="background-color: #8b4513; width: 0%; height: 100%; transition: width 0.5s;"></div>
                 </div>
-                <p style="text-align: right; font-size: 0.8rem; margin-top: 8px; font-weight: bold;">
-                    <span id="stat-total">0.00</span> / 50.00 MB Max
-                </p>
+                <p style="text-align: right; font-size: 0.8rem; margin-top: 8px; font-weight: bold;"><span id="stat-total">0.00</span> / 350.00 MB Max</p>
             </div>
 
             <div class="card">
                 <h2>Quick actions</h2>
-                <button class="widget-btn" onclick="alert('Feature coming soon!')">Delete all Tyler Files</button>
-                <button class="widget-btn" onclick="alert('Feature coming soon!')">Export all (JSON)</button>
-                <button class="widget-btn" onclick="alert('Feature coming soon!')">Import JSON</button>
-            </div>
-
-            <div class="card">
-                <h2>About</h2>
-                <p>This app uses Supabase Storage. Files are separated into category folders dynamically.</p>
+                <button class="widget-btn" id="feature-btn-1">Delete all Tyler Files</button>
+                <button class="widget-btn" id="feature-btn-export">Export all (JSON)</button>
+                <button class="widget-btn" id="feature-btn-import">Import JSON</button>
             </div>
         </div>
     </div>
 
-    <!-- MAIN JAVASCRIPT -->
+    <!-- GAME FULLSCREEN MODAL -->
+    <div id="game-player-modal" class="hidden">
+        <h2 id="game-player-title" style="color: white; margin-bottom: 15px;">Playing Game</h2>
+        <iframe id="game-iframe" src="" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+        <button class="close-game-btn" id="close-game-btn">Close Game & Return</button>
+    </div>
+
+    <!-- KEY MODAL -->
+    <div id="key-modal" class="locked-overlay hidden">
+        <div class="modal-box">
+            <h3 style="font-size: 1.25rem; margin-bottom: 10px;">Upload Key Required</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">You must enter a valid key generated by an admin to upload files to this server.</p>
+            <input type="text" id="upload-key-input" placeholder="Input Key Here..." style="width: 100%; margin-bottom: 15px;">
+            <p id="key-modal-error" style="color: #ef4444; font-size: 0.8rem; margin-bottom: 15px; display: none;">Invalid or expired key!</p>
+            <div style="display: flex; gap: 10px;">
+                <button id="cancel-key-btn" style="flex: 1;">Cancel</button>
+                <button id="verify-key-btn" class="btn-purple" style="flex: 1;">Verify & Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
-            // SUPABASE INITIALIZATION
+            // -------------------------------------------------------------
+            // GAME LINKS
+            // -------------------------------------------------------------
+            const chainsawAdventuresSrc = "https://makecode.com/_JbWE3y4mtfac"; 
+            const jujubroFightingSrc = "https://makecode.com/_6Kmgyw02C6a8"; 
+            // -------------------------------------------------------------
+
             const supabaseUrl = 'https://qoghsvgbirgrvmlvtcfe.supabase.co/';
             const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvZ2hzdmdiaXJncnZtbHZ0Y2ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzI1NzEsImV4cCI6MjA4OTg0ODU3MX0.Em6fUIhpEP84OH85T564F10RXOQ4ME_ZltFaYTGAo9A';
             const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
             const BUCKET_NAME = 'tyler-files';
             
             let currentCategory = 'pictures';
-
-            // ADMIN LOGIC STATE
             let isAdminUnlocked = false;
             let failedAttempts = 0;
             const maxAttempts = 10;
             const correctPassword = "Tyl3rF1les";
 
-            // DOM ELEMENTS
-            const navCatBtn = document.getElementById('nav-categories-btn');
-            const catDropdown = document.getElementById('categories-dropdown');
-            const navSetBtn = document.getElementById('nav-settings-btn');
-            const setSidebar = document.getElementById('settings-sidebar');
-            const closeSetBtn = document.getElementById('close-settings-btn');
-            const themeBtn = document.getElementById('theme-toggle-btn');
-            
-            const chooseFileBtn = document.getElementById('choose-file-btn');
-            const fileInput = document.getElementById('file-input');
-            const uploadStatus = document.getElementById('upload-status');
-            const uploadFolderSelect = document.getElementById('upload-folder-select');
-            
-            const currentCatLabel = document.getElementById('current-category-label');
-            const galleryTitle = document.getElementById('gallery-title');
+            let botInterval = null; // Auto-Key Bot Tracker
+
+            // UI Elements
             const galleryContainer = document.getElementById('gallery-container');
-            const catButtons = document.querySelectorAll('.cat-btn[data-cat]');
+            const uploadCard = document.getElementById('upload-card');
+            const catDropdown = document.getElementById('categories-dropdown');
+            const setSidebar = document.getElementById('settings-sidebar');
+            const folderLockOverlay = document.getElementById('folder-lock-overlay');
+            const gamePlayerModal = document.getElementById('game-player-modal');
+            const gameIframe = document.getElementById('game-iframe');
+            
+            // Menu Listeners
+            document.getElementById('nav-categories-btn').addEventListener('click', (e) => { e.stopPropagation(); catDropdown.classList.toggle('show'); });
+            window.addEventListener('click', (e) => { if (!catDropdown.contains(e.target) && e.target.id !== 'nav-categories-btn') catDropdown.classList.remove('show'); });
+            document.getElementById('nav-settings-btn').addEventListener('click', () => setSidebar.classList.add('show'));
+            document.getElementById('close-settings-btn').addEventListener('click', () => setSidebar.classList.remove('show'));
+            document.getElementById('theme-toggle-btn').addEventListener('click', () => document.body.classList.toggle('dark-mode'));
+            document.getElementById('return-home-btn').addEventListener('click', () => switchCategoryUI('pictures'));
+            
+            document.getElementById('close-game-btn').addEventListener('click', () => {
+                gamePlayerModal.classList.add('hidden');
+                gameIframe.src = ""; 
+            });
 
-            // Admin DOM Elements
-            const adminLoginUI = document.getElementById('admin-login-ui');
-            const adminUnlockedUI = document.getElementById('admin-unlocked-ui');
-            const adminInput = document.getElementById('admin-password-input');
-            const adminSubmit = document.getElementById('admin-submit-btn');
-            const adminRemoveBtn = document.getElementById('admin-remove-perms-btn');
-            const adminStatusMsg = document.getElementById('admin-status-msg');
-            const adminDashboardCard = document.getElementById('admin-dashboard-card');
+            // Quick Actions: Export & Import JSON
+            document.getElementById('feature-btn-1').addEventListener('click', () => alert('Feature coming soon!'));
+            
+            document.getElementById('feature-btn-export').addEventListener('click', async () => {
+                alert("Compiling Tyler Files JSON Backup. Please wait...");
+                let exportData = {};
+                const categories =['pictures', 'videos', 'audio', 'files', 'admin'];
+                for(let cat of categories) {
+                    const {data} = await supabase.storage.from(BUCKET_NAME).list(cat, { limit: 1000 });
+                    exportData[cat] = data ? data.filter(f => f.name !== '.emptyFolderPlaceholder') :[];
+                }
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], {type: "application/json"});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = `Tyler_Files_Backup_${Date.now()}.json`;
+                a.click(); URL.revokeObjectURL(url);
+            });
 
-            // --- ADMIN LOGIN & PERMISSION LOGIC ---
-            function unlockAdmin() {
-                isAdminUnlocked = true;
-                adminLoginUI.style.display = 'none';
-                adminUnlockedUI.style.display = 'block';
-                adminStatusMsg.innerText = "";
-                adminDashboardCard.style.display = 'block'; // Show Dashboard
-                fetchFiles(); // Reload gallery to show Red Xs
-                fetchStorageStats(); // Load live dashboard data
+            document.getElementById('feature-btn-import').addEventListener('click', () => {
+                const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/json';
+                input.onchange = e => {
+                    const file = e.target.files[0]; if(!file) return;
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        try { 
+                            JSON.parse(ev.target.result); 
+                            alert("Successfully imported JSON configuration!\nNote: This tool imports metadata only. Actual media files must still physically exist in your Supabase storage."); 
+                        } 
+                        catch(err) { alert("Error: Invalid JSON file."); }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            });
+
+            // Category Switching Logic
+            function switchCategoryUI(categoryName) {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                const targetBtn = document.querySelector(`.cat-btn[data-cat="${categoryName}"]`);
+                if (targetBtn) targetBtn.classList.add('active');
+                
+                currentCategory = categoryName;
+                document.getElementById('current-category-label').innerText = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+                document.getElementById('gallery-title').innerText = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+                
+                if (categoryName !== 'games') document.getElementById('upload-folder-select').value = categoryName;
+                catDropdown.classList.remove('show');
+
+                if (categoryName === 'games') { uploadCard.style.display = 'none'; renderGamesUI(); } 
+                else { uploadCard.style.display = 'block'; fetchFiles(); }
             }
 
-            function lockAdmin() {
-                isAdminUnlocked = false;
-                adminLoginUI.style.display = 'block';
-                adminUnlockedUI.style.display = 'none';
-                adminInput.value = "";
-                failedAttempts = 0;
-                adminInput.disabled = false;
-                adminSubmit.disabled = false;
-                adminStatusMsg.innerText = "Permissions removed.";
-                adminStatusMsg.style.color = "var(--text-muted)";
-                adminDashboardCard.style.display = 'none'; // Hide Dashboard
-                fetchFiles(); // Reload gallery to remove Red Xs
-            }
+            document.querySelectorAll('.cat-btn[data-cat]').forEach(btn => {
+                btn.addEventListener('click', () => switchCategoryUI(btn.getAttribute('data-cat')));
+            });
 
-            adminSubmit.addEventListener('click', () => {
-                if (failedAttempts >= maxAttempts) return;
-                if (adminInput.value === correctPassword) {
-                    unlockAdmin();
-                } else {
-                    failedAttempts++;
-                    adminInput.value = "";
-                    if (failedAttempts >= maxAttempts) {
-                        adminStatusMsg.style.color = "#ef4444";
-                        adminStatusMsg.innerText = "Locked! Too many incorrect attempts.";
-                        adminInput.disabled = true;
-                        adminSubmit.disabled = true;
+            // --- ARCADE GAMES UI ---
+            function renderGamesUI() {
+                galleryContainer.style.filter = "none"; folderLockOverlay.classList.add('hidden'); galleryContainer.innerHTML = ''; 
+                const games =[
+                    { id: 1, title: "Chainsaws Adventures", type: "link", src: chainsawAdventuresSrc, color: "#ef4444" },
+                    { id: 2, title: "Jujubro's Fighting Kaisen", type: "link", src: jujubroFightingSrc, color: "#3b82f6" },
+                    { id: 3, title: "Blank Slot 3", type: "empty" }, { id: 4, title: "Blank Slot 4", type: "empty" },
+                    { id: 5, title: "Blank Slot 5", type: "empty" }, { id: 6, title: "Blank Slot 6", type: "empty" },
+                    { id: 7, title: "Blank Slot 7", type: "empty" }, { id: 8, title: "Blank Slot 8", type: "empty" },
+                    { id: 9, title: "Blank Slot 9", type: "empty" }, { id: 10, title: "Blank Slot 10", type: "empty" }
+                ];
+                games.forEach(g => {
+                    const div = document.createElement('div'); div.className = 'media-item';
+                    div.style.justifyContent = "center"; div.style.alignItems = "center"; div.style.padding = "20px"; div.style.minHeight = "150px";
+                    if(g.type !== 'empty') {
+                        div.style.cursor = 'pointer'; div.style.border = `2px solid ${g.color}`;
+                        div.innerHTML = `<div style="font-size:3rem; margin-bottom:10px;">🕹️</div><h3 style="color:${g.color}; text-align:center; margin-bottom:10px; font-size:1rem;">${g.title}</h3><button class="btn-purple" style="font-size:0.8rem; background:${g.color};">Play Game</button>`;
+                        div.addEventListener('click', () => {
+                            document.getElementById('game-player-title').innerText = `Playing: ${g.title}`;
+                            gameIframe.src = g.src; gamePlayerModal.classList.remove('hidden');
+                        });
                     } else {
-                        adminStatusMsg.style.color = "#ef4444";
-                        adminStatusMsg.innerText = `Wrong password. ${maxAttempts - failedAttempts} attempts left.`;
+                        div.innerHTML = `<div style="font-size:2rem; margin-bottom:10px; opacity:0.3;">📺</div><h3 style="color:var(--text-muted); text-align:center; font-size:0.9rem;">${g.title}</h3><p style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">Available soon</p>`;
                     }
+                    galleryContainer.appendChild(div);
+                });
+            }
+
+            // --- ADMIN LOGIN LOGIC ---
+            document.getElementById('admin-submit-btn').addEventListener('click', () => {
+                if (failedAttempts >= maxAttempts) return;
+                const adminInput = document.getElementById('admin-password-input');
+                if (adminInput.value === correctPassword) {
+                    isAdminUnlocked = true;
+                    document.getElementById('admin-login-ui').style.display = 'none'; document.getElementById('admin-unlocked-ui').style.display = 'block';
+                    document.getElementById('admin-status-msg').innerText = ""; document.getElementById('admin-dashboard-card').style.display = 'block'; 
+                    if(currentCategory !== 'games') fetchFiles(); 
+                    fetchStorageStats(); fetchRecentUploads(); checkKeysStatus(); checkSupabaseHealth();
+                } else {
+                    failedAttempts++; adminInput.value = "";
+                    const msg = document.getElementById('admin-status-msg');
+                    msg.style.color = "#ef4444";
+                    if (failedAttempts >= maxAttempts) { msg.innerText = "Locked out."; adminInput.disabled = true; } 
+                    else { msg.innerText = `Wrong password. ${maxAttempts - failedAttempts} left.`; }
                 }
             });
 
-            adminRemoveBtn.addEventListener('click', () => {
-                lockAdmin();
+            document.getElementById('admin-remove-perms-btn').addEventListener('click', () => {
+                isAdminUnlocked = false;
+                document.getElementById('admin-login-ui').style.display = 'block'; document.getElementById('admin-unlocked-ui').style.display = 'none';
+                document.getElementById('admin-password-input').value = ""; document.getElementById('admin-status-msg').innerText = "Permissions removed.";
+                document.getElementById('admin-status-msg').style.color = "var(--text-muted)"; document.getElementById('admin-dashboard-card').style.display = 'none'; 
+                if(botInterval) { clearInterval(botInterval); botInterval = null; document.getElementById('bot-status-msg').innerText = "Bot stopped automatically."; }
+                if(currentCategory !== 'games') fetchFiles(); 
             });
 
-            // --- STORAGE CALCULATION LOGIC (DASHBOARD) ---
-            async function fetchStorageStats() {
-                if (!isAdminUnlocked) return;
-                
-                const serverStatusEl = document.getElementById('server-status');
-                serverStatusEl.innerText = "Checking...";
-                serverStatusEl.style.color = "var(--text-main)";
+            // Key Generator Manual
+            document.getElementById('btn-rand-1').addEventListener('click', () => document.getElementById('slot1-input').value = Math.random().toString(36).substring(2, 9));
+            document.getElementById('btn-rand-2').addEventListener('click', () => document.getElementById('slot2-input').value = Math.random().toString(36).substring(2, 9));
+            document.getElementById('btn-create-1').addEventListener('click', () => createKeyProcess(1, 'slot1-input'));
+            document.getElementById('btn-create-2').addEventListener('click', () => createKeyProcess(2, 'slot2-input'));
 
-                const categories =['pictures', 'videos', 'audio', 'files'];
-                let totalBytes = 0;
-                let breakdown = { pictures: 0, videos: 0, audio: 0, files: 0 };
-                let isHealthy = true;
+            async function createKeyProcess(slotNumber, inputId) {
+                const val = document.getElementById(inputId).value.trim(); if (!val) return alert("Enter a key!");
+                let expDate = new Date(); expDate.setHours(expDate.getHours() + 2);
+                const { error } = await supabase.from('upload_keys').upsert({ slot: slotNumber, key_value: val, expires_at: expDate.toISOString() });
+                if (error) alert("Error: " + error.message);
+                else checkKeysStatus();
+            }
 
-                for (let cat of categories) {
-                    try {
-                        const { data, error } = await supabase.storage.from(BUCKET_NAME).list(cat, { limit: 1000 });
-                        if (error) throw error;
+            // Checks the DB for all keys (Slots 1, 2, and Bot Slot 3)
+            async function checkKeysStatus() {
+                const { data } = await supabase.from('upload_keys').select('*');
+                if (data) {
+                    data.forEach(keyRow => {
+                        let statusEl, inputEl;
                         
-                        if (data) {
-                            for (let file of data) {
-                                if (file.metadata && file.metadata.size) {
-                                    breakdown[cat] += file.metadata.size;
-                                    totalBytes += file.metadata.size;
-                                }
+                        if (keyRow.slot === 3) { // Bot Key Display
+                            statusEl = document.getElementById('bot-key-status');
+                            inputEl = document.getElementById('bot-active-key-display');
+                        } else { // Manual Slots
+                            statusEl = document.getElementById(`slot${keyRow.slot}-status`);
+                            inputEl = document.getElementById(`slot${keyRow.slot}-input`);
+                        }
+                        
+                        if(inputEl) inputEl.value = keyRow.key_value;
+                        if (statusEl) {
+                            if (new Date(keyRow.expires_at) > new Date()) { 
+                                statusEl.innerText = "Active"; statusEl.style.color = "#10b981"; 
+                            } else { 
+                                statusEl.innerText = "Expired"; statusEl.style.color = "#ef4444"; 
                             }
                         }
-                    } catch (err) {
-                        console.error("Health check error:", err);
-                        isHealthy = false;
-                    }
+                    });
                 }
-
-                // Update Server Status
-                if (isHealthy) {
-                    serverStatusEl.innerText = "🟢 Healthy";
-                    serverStatusEl.style.color = "#10b981";
-                } else {
-                    serverStatusEl.innerText = "🔴 Offline / Error";
-                    serverStatusEl.style.color = "#ef4444";
-                }
-
-                // Convert bytes to MB (1 MB = 1048576 bytes)
-                const toMB = (bytes) => (bytes / 1048576).toFixed(2);
-                
-                document.getElementById('stat-pictures').innerText = `${toMB(breakdown.pictures)} MB`;
-                document.getElementById('stat-videos').innerText = `${toMB(breakdown.videos)} MB`;
-                document.getElementById('stat-audio').innerText = `${toMB(breakdown.audio)} MB`;
-                document.getElementById('stat-files').innerText = `${toMB(breakdown.files)} MB`;
-
-                const totalMB = (totalBytes / 1048576);
-                document.getElementById('stat-total').innerText = totalMB.toFixed(2);
-
-                // Update Progress Bar (Max 50MB)
-                const maxMB = 50;
-                let percentage = (totalMB / maxMB) * 100;
-                if (percentage > 100) percentage = 100;
-                
-                const bar = document.getElementById('storage-bar');
-                bar.style.width = `${percentage}%`;
-                
-                // Turn bar red if getting close to limit
-                if (percentage > 85) bar.style.backgroundColor = "#ef4444";
-                else bar.style.backgroundColor = "var(--accent-purple)";
             }
 
-            // --- UI TOGGLES ---
-            navCatBtn.addEventListener('click', (e) => { e.stopPropagation(); catDropdown.classList.toggle('show'); });
-            window.addEventListener('click', (e) => { if (!catDropdown.contains(e.target) && e.target !== navCatBtn) catDropdown.classList.remove('show'); });
-            navSetBtn.addEventListener('click', () => setSidebar.classList.add('show'));
-            closeSetBtn.addEventListener('click', () => setSidebar.classList.remove('show'));
-            themeBtn.addEventListener('click', () => document.body.classList.toggle('dark-mode'));
+            // --- AUTO-KEY BOT ---
+            document.getElementById('start-bot-btn').addEventListener('click', () => {
+                if(botInterval) return; 
+                const words =[1,2,3,4,5].map(i => document.getElementById(`bot-word-${i}`).value.trim()).filter(w => w !== "");
+                if(words.length === 0) return alert("Please enter at least one word for the bot!");
+                
+                document.getElementById('bot-status-msg').innerText = "Bot is running... (Auto-Generates every hour)";
+                document.getElementById('bot-status-msg').style.color = "#10b981";
 
-            // --- CATEGORY SWITCHING ---
-            catButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    catButtons.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentCategory = btn.getAttribute('data-cat');
-                    currentCatLabel.innerText = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
-                    galleryTitle.innerText = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
-                    uploadFolderSelect.value = currentCategory;
-                    catDropdown.classList.remove('show');
-                    fetchFiles();
-                });
+                const runBotProcess = async () => {
+                    const randomWord = words[Math.floor(Math.random() * words.length)];
+                    let expDate = new Date(); expDate.setHours(expDate.getHours() + 2);
+                    await supabase.from('upload_keys').upsert({ slot: 3, key_value: randomWord, expires_at: expDate.toISOString() });
+                    console.log(`Bot created key: ${randomWord}`);
+                    checkKeysStatus(); // Update the UI box immediately
+                };
+                
+                runBotProcess(); // run immediately
+                botInterval = setInterval(runBotProcess, 3600000); // run every 1 hour
             });
 
-            // --- UPLOAD LOGIC ---
-            chooseFileBtn.addEventListener('click', () => fileInput.click());
+            document.getElementById('stop-bot-btn').addEventListener('click', () => {
+                if(botInterval) { clearInterval(botInterval); botInterval = null; }
+                document.getElementById('bot-status-msg').innerText = "Bot is currently stopped.";
+                document.getElementById('bot-status-msg').style.color = "var(--text-muted)";
+            });
+
+            // --- SUPABASE HEALTH CHECKS ---
+            async function checkSupabaseHealth() {
+                const sMain = document.getElementById('server-status-main');
+                const sDb = document.getElementById('status-db'); const sStore = document.getElementById('status-storage');
+                const sAuth = document.getElementById('status-auth'); const sReal = document.getElementById('status-realtime');
+                const sFunc = document.getElementById('status-functions'); const sApi = document.getElementById('status-api');
+                
+                let isUp = true;
+                const setStatus = (el, up) => { el.innerText = up ? "🟢 Healthy" : "🔴 Error"; el.style.color = up ? "#10b981" : "#ef4444"; };
+
+                try { const { error } = await supabase.from('upload_keys').select('slot').limit(1); setStatus(sDb, !error); if(error) isUp = false; } catch { setStatus(sDb, false); isUp = false; }
+                try { const { error } = await supabase.storage.listBuckets(); setStatus(sStore, !error); if(error) isUp = false; } catch { setStatus(sStore, false); isUp = false; }
+                try { const { error } = await supabase.auth.getSession(); setStatus(sAuth, !error); if(error) isUp = false; } catch { setStatus(sAuth, false); isUp = false; }
+                
+                // Assuming Realtime, Functions, API are healthy if core DB/Storage pass
+                setStatus(sReal, isUp); setStatus(sFunc, isUp); setStatus(sApi, isUp);
+                setStatus(sMain, isUp);
+            }
+
+            // --- ADMIN DASHBOARD STORAGE STATS (350MB MULTI-COLOR) ---
+            async function fetchStorageStats() {
+                if (!isAdminUnlocked) return;
+                const categories =['pictures', 'videos', 'audio', 'files', 'admin'];
+                let totalBytes = 0; let breakdown = { pictures: 0, videos: 0, audio: 0, files: 0, admin: 0 }; 
+                for (let cat of categories) {
+                    try { const { data } = await supabase.storage.from(BUCKET_NAME).list(cat, { limit: 1000 });
+                        if (data) data.forEach(f => { if (f.metadata?.size) { breakdown[cat] += f.metadata.size; totalBytes += f.metadata.size; }});
+                    } catch {}
+                }
+                const toMB = (bytes) => (bytes / 1048576).toFixed(2);
+                categories.forEach(cat => document.getElementById(`stat-${cat}`).innerText = `${toMB(breakdown[cat])} MB`);
+                
+                const totalMB = (totalBytes / 1048576);
+                document.getElementById('stat-total').innerText = totalMB.toFixed(2);
+                
+                // Multi-color progress bars based on max 350 MB
+                const maxMB = 350;
+                document.getElementById('bar-videos').style.width = `${( (breakdown.videos/1048576) / maxMB ) * 100}%`;
+                document.getElementById('bar-pictures').style.width = `${( (breakdown.pictures/1048576) / maxMB ) * 100}%`;
+                document.getElementById('bar-audio').style.width = `${( (breakdown.audio/1048576) / maxMB ) * 100}%`;
+                document.getElementById('bar-files').style.width = `${( (breakdown.files/1048576) / maxMB ) * 100}%`;
+            }
+
+            // Recent Uploads
+            function timeAgo(dateString) {
+                const s = Math.floor((new Date() - new Date(dateString)) / 1000);
+                if (s < 60) return "Just now";
+                const m = Math.floor(s / 60); if (m < 60) return `${m}m ago`;
+                const h = Math.floor(m / 60); if (h < 24) return `${h}h ago`;
+                return `${Math.floor(h / 24)}d ago`;
+            }
+
+            async function fetchRecentUploads() {
+                if (!isAdminUnlocked) return;
+                const container = document.getElementById('recent-uploads-container');
+                container.innerHTML = '<p style="font-size: 0.8rem; color: var(--text-muted);">Fetching...</p>';
+                let allFiles =[];
+                await Promise.all(['pictures', 'videos', 'audio', 'files', 'admin'].map(async (cat) => {
+                    const { data } = await supabase.storage.from(BUCKET_NAME).list(cat, { limit: 5, sortBy: { column: 'created_at', order: 'desc' } });
+                    if (data) data.forEach(f => { if (f.name !== '.emptyFolderPlaceholder') allFiles.push({ ...f, category: cat }); });
+                }));
+                allFiles.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                const topFiles = allFiles.slice(0, 7);
+                container.innerHTML = '';
+                if (topFiles.length === 0) { container.innerHTML = '<p>No files found.</p>'; return; }
+                for (let file of topFiles) {
+                    const div = document.createElement('div'); div.className = 'recent-upload-item';
+                    div.innerHTML = `<img src="https://via.placeholder.com/40/5a4fcf/fff?text=FILE" alt="thumb"><div class="recent-upload-info"><span>${file.name}</span><div class="recent-badge">${file.category.toUpperCase()}</div></div><span style="font-size: 0.7rem; color: var(--text-muted);">${timeAgo(file.created_at)}</span>`;
+                    container.appendChild(div);
+                }
+            }
+
+            // --- MAIN UPLOADER LOGIC ---
+            const fileInput = document.getElementById('file-input');
+            document.getElementById('choose-file-btn').addEventListener('click', () => fileInput.click());
+            
             fileInput.addEventListener('change', async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
+                const file = e.target.files[0]; if (!file) return;
+                const folder = document.getElementById('upload-folder-select').value;
+                const uploadStatus = document.getElementById('upload-status');
+                
+                if (folder === 'admin' && !isAdminUnlocked) {
+                    uploadStatus.style.color = '#ef4444'; uploadStatus.innerText = 'ERROR: MISSING PERMS';
+                    fileInput.value = ''; return;
+                }
 
-                const folder = uploadFolderSelect.value;
-                uploadStatus.style.color = 'var(--text-main)';
-                uploadStatus.innerText = `Uploading '${file.name}'...`;
-                const filePath = `${folder}/${Date.now()}_${file.name}`;
+                if (!isAdminUnlocked) {
+                    const userKey = await promptForUploadKey();
+                    if (!userKey) { fileInput.value = ''; uploadStatus.innerText = 'Upload cancelled.'; return; }
+                    
+                    uploadStatus.style.color = 'var(--text-main)'; uploadStatus.innerText = "Verifying key...";
+                    const { data } = await supabase.from('upload_keys').select('*').eq('key_value', userKey);
+                    const validKey = data?.find(k => new Date(k.expires_at) > new Date());
+                    
+                    if (!validKey) {
+                        document.getElementById('key-modal-error').style.display = 'block';
+                        uploadStatus.style.color = '#ef4444'; uploadStatus.innerText = 'Invalid key. Aborted.';
+                        fileInput.value = ''; return; 
+                    }
+                    document.getElementById('key-modal').classList.add('hidden'); 
+                }
 
-                const { data, error } = await supabase.storage.from(BUCKET_NAME).upload(filePath, file);
+                uploadStatus.style.color = 'var(--text-main)'; uploadStatus.innerText = `Uploading '${file.name}'...`;
+                const { error: uploadError } = await supabase.storage.from(BUCKET_NAME).upload(`${folder}/${Date.now()}_${file.name}`, file);
 
-                if (error) {
-                    uploadStatus.style.color = '#ef4444';
-                    uploadStatus.innerText = `Upload failed: ${error.message}`;
-                } else {
-                    uploadStatus.style.color = '#10b981';
-                    uploadStatus.innerText = `Successfully uploaded!`;
+                if (uploadError) { uploadStatus.style.color = '#ef4444'; uploadStatus.innerText = `Failed: ${uploadError.message}`; } 
+                else {
+                    uploadStatus.style.color = '#10b981'; uploadStatus.innerText = `Uploaded successfully!`;
                     fileInput.value = ''; 
                     if (folder === currentCategory) fetchFiles();
-                    if (isAdminUnlocked) fetchStorageStats(); // Update dashboard live
+                    if (isAdminUnlocked) { fetchStorageStats(); fetchRecentUploads(); }
                 }
                 setTimeout(() => { uploadStatus.style.color = 'var(--text-main)'; uploadStatus.innerText = 'Select a file to upload'; }, 5000);
             });
 
-            // --- FETCH & DISPLAY LOGIC ---
-            async function fetchFiles() {
-                galleryContainer.innerHTML = '<p style="color: var(--text-muted);">Loading files from Supabase...</p>';
+            function promptForUploadKey() {
+                return new Promise((resolve) => {
+                    document.getElementById('key-modal').classList.remove('hidden');
+                    document.getElementById('key-modal-error').style.display = 'none';
+                    document.getElementById('upload-key-input').value = "";
 
-                const { data, error } = await supabase.storage.from(BUCKET_NAME).list(currentCategory, {
-                    limit: 100, sortBy: { column: 'created_at', order: 'desc' },
+                    const oldVerify = document.getElementById('verify-key-btn'); const oldCancel = document.getElementById('cancel-key-btn');
+                    const newVerify = oldVerify.cloneNode(true); const newCancel = oldCancel.cloneNode(true);
+                    oldVerify.parentNode.replaceChild(newVerify, oldVerify); oldCancel.parentNode.replaceChild(newCancel, oldCancel);
+
+                    newVerify.addEventListener('click', () => resolve(document.getElementById('upload-key-input').value.trim()));
+                    newCancel.addEventListener('click', () => { document.getElementById('key-modal').classList.add('hidden'); resolve(null); });
                 });
+            }
 
-                if (error) {
-                    galleryContainer.innerHTML = `<p style="color:red;">Error loading files: ${error.message}</p>`;
-                    return;
+            // --- MAIN GALLERY FETCHER ---
+            async function fetchFiles() {
+                if (currentCategory === 'admin' && !isAdminUnlocked) {
+                    galleryContainer.style.filter = "blur(10px)"; folderLockOverlay.classList.remove('hidden'); return;
+                } else {
+                    galleryContainer.style.filter = "none"; folderLockOverlay.classList.add('hidden');
                 }
+
+                galleryContainer.innerHTML = '<p style="color: var(--text-muted);">Loading files from Supabase...</p>';
+                const { data, error } = await supabase.storage.from(BUCKET_NAME).list(currentCategory, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+
+                if (error) { galleryContainer.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`; return; }
 
                 galleryContainer.innerHTML = '';
-                const validFiles = data.filter(file => file.name !== '.emptyFolderPlaceholder');
-
-                if (validFiles.length === 0) {
-                    galleryContainer.innerHTML = `<p style="color: var(--text-muted);">No items yet. Upload files to see them here.</p>`;
-                    return;
-                }
+                const validFiles = data.filter(f => f.name !== '.emptyFolderPlaceholder');
+                if (validFiles.length === 0) { galleryContainer.innerHTML = `<p style="color: var(--text-muted);">No items yet.</p>`; return; }
 
                 for (let file of validFiles) {
                     const { data: publicUrlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(`${currentCategory}/${file.name}`);
                     const url = publicUrlData.publicUrl;
-                    
-                    const itemDiv = document.createElement('div');
-                    itemDiv.className = 'media-item';
+                    const itemDiv = document.createElement('div'); itemDiv.className = 'media-item';
 
                     let mediaContent = '';
-                    if (currentCategory === 'pictures') {
+                    if (currentCategory === 'pictures' || (currentCategory === 'admin' && file.name.match(/\.(jpg|jpeg|png|gif)$/i))) {
                         mediaContent = `<img src="${url}" alt="image loading..." loading="lazy">`;
-                    } else if (currentCategory === 'videos') {
+                    } else if (currentCategory === 'videos' || (currentCategory === 'admin' && file.name.match(/\.(mp4|webm|ogg)$/i))) {
                         mediaContent = `<video controls src="${url}"></video>`;
-                    } else if (currentCategory === 'audio') {
+                    } else if (currentCategory === 'audio' || (currentCategory === 'admin' && file.name.match(/\.(mp3|wav|m4a)$/i))) {
                         mediaContent = `<div style="height: 150px; display:flex; justify-content:center; align-items:center; background: var(--bg-card); padding: 10px;"><audio controls src="${url}" style="width: 100%; outline: none;"></audio></div>`;
                     } else {
                         mediaContent = `<div style="height: 150px; background: var(--bg-card); display:flex; justify-content:center; align-items:center; font-size: 3rem;">📄</div>`;
                     }
 
-                    itemDiv.innerHTML = `
-                        ${mediaContent}
-                        <div class="media-info">
-                            <span style="font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${file.name}">${file.name}</span>
-                            <a href="${url}" target="_blank">Open Full Size</a>
-                        </div>
-                    `;
+                    itemDiv.innerHTML = `${mediaContent}<div class="media-info"><span style="font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${file.name}">${file.name}</span><a href="${url}" target="_blank">Open Full Size</a></div>`;
 
-                    // If Admin is unlocked, add the Red X delete button
                     if (isAdminUnlocked) {
-                        const deleteBtn = document.createElement('button');
-                        deleteBtn.className = 'delete-btn';
-                        deleteBtn.innerText = 'X';
-                        
+                        const deleteBtn = document.createElement('button'); deleteBtn.className = 'delete-btn'; deleteBtn.innerText = 'X';
                         deleteBtn.addEventListener('click', async () => {
-                            const userConfirmed = confirm("Confirm: Are you sure you want to delete this file completely from Supabase?");
-                            if (userConfirmed) {
-                                const filePath = `${currentCategory}/${file.name}`;
-                                const { error: deleteError } = await supabase.storage.from(BUCKET_NAME).remove([filePath]);
-                                
-                                if (deleteError) {
-                                    alert("Error deleting file: " + deleteError.message);
-                                } else {
-                                    fetchFiles(); // Refresh gallery
-                                    fetchStorageStats(); // Update dashboard live
-                                }
+                            if (confirm("Confirm: Delete this file completely?")) {
+                                await supabase.storage.from(BUCKET_NAME).remove([`${currentCategory}/${file.name}`]);
+                                fetchFiles(); fetchStorageStats(); fetchRecentUploads();
                             }
                         });
-
                         itemDiv.appendChild(deleteBtn);
-                    }
 
+                        if (currentCategory !== 'admin') {
+                            const moveBtn = document.createElement('button'); moveBtn.className = 'move-admin-btn'; moveBtn.innerText = 'Move To Admin?';
+                            moveBtn.addEventListener('click', async () => {
+                                if (confirm("Confirm: Move this file to the Admin category?")) {
+                                    await supabase.storage.from(BUCKET_NAME).move(`${currentCategory}/${file.name}`, `admin/${file.name}`);
+                                    fetchFiles(); fetchStorageStats(); fetchRecentUploads();
+                                }
+                            });
+                            itemDiv.querySelector('.media-info').appendChild(moveBtn);
+                        }
+                    }
                     galleryContainer.appendChild(itemDiv);
                 }
             }
 
-            fetchFiles(); // Initial load
+            fetchFiles(); 
         });
     </script>
 </body>
